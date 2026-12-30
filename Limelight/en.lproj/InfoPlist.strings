@@ -1,0 +1,3 @@
+/* Localized versions of Info.plist keys */
+
+"NSLocalNetworkUsageDescription" = "La app usa la red local para conectarse con tu PC de juegos y transmitir la partida.";

@@ -1,0 +1,8 @@
+**/xcuserdata/
+**/Moonlight.xcscmblueprint
+**/xcschemes/*.xcscheme
+.DS_Store
+Build
+DerivedData
+libs/
+__pycache__/

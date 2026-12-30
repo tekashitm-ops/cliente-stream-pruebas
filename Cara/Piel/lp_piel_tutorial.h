@@ -1,0 +1,22 @@
+/* La piel neutra del tutorial del menú rápido: los mismos nombres que la otra, con valores elegidos por nosotros.
+ * Puntos del lienzo de 1920x1080; colores 0xRRGGBB. */
+#ifndef LP_PIEL_TUTORIAL_H
+#define LP_PIEL_TUTORIAL_H
+
+#define LP_PIEL_TUTORIAL_TITULO_X 100.0
+#define LP_PIEL_TUTORIAL_TITULO_BASE 150.0
+#define LP_PIEL_TUTORIAL_TITULO_MAYUSCULA 32.0
+#define LP_PIEL_TUTORIAL_TEXTO_X 220.0
+#define LP_PIEL_TUTORIAL_TEXTO_BASE 400.0
+#define LP_PIEL_TUTORIAL_TEXTO_MAYUSCULA 23.0
+#define LP_PIEL_TUTORIAL_PARRAFO 80.0
+#define LP_PIEL_TUTORIAL_LINEA 40.0
+#define LP_PIEL_TUTORIAL_ANCHO 1200.0
+#define LP_PIEL_TUTORIAL_ANCHO_CON_MENU 880.0
+#define LP_PIEL_TUTORIAL_BARRA_SALE { 0.0, 100.0 }
+#define LP_PIEL_TUTORIAL_PASO_1_SALE { 50.0, 150.0 }
+#define LP_PIEL_TUTORIAL_PASO_2_ENTRA { 400.0, 600.0 }
+#define LP_PIEL_TUTORIAL_BARRA_VUELVE { 200.0, 300.0 }
+#define LP_PIEL_TUTORIAL_PAGINA_SALE { 800.0, 900.0 }
+
+#endif

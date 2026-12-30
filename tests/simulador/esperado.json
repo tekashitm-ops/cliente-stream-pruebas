@@ -1,0 +1,1046 @@
+{
+ "version": "0.1",
+ "configuracion": {
+  "ancho": 1280,
+  "alto": 720,
+  "fps": 60,
+  "kbps": 10000
+ },
+ "memoria": {
+  "antes": {
+   "juegos": 13,
+   "caratulas": 13,
+   "primero": "Aventura en la niebla"
+  },
+  "reabierta": {
+   "juegos": 13,
+   "caratulas": 13,
+   "primero": "Aventura en la niebla"
+  },
+  "olvidada": {
+   "juegos": 0,
+   "caratulas": 0,
+   "primero": ""
+  }
+ },
+ "casos": {
+  "apagado": {
+   "estado": {
+    "pc": "apagado",
+    "abierto": 0,
+    "escritorio": 100,
+    "puede_encender": true
+   },
+   "conectar": {
+    "accion": "encender",
+    "juego": 0,
+    "cerrar": 0
+   },
+   "tocar_101": {
+    "accion": "encender",
+    "juego": 101,
+    "cerrar": 0
+   },
+   "refrescar": "No se ha podido conectar con el PC.",
+   "pedir_juegos": "No se ha podido conectar con el PC.",
+   "despues": {
+    "pc": "listo",
+    "abierto": 0,
+    "escritorio": 100,
+    "puede_encender": true
+   }
+  },
+  "sin_emparejar": {
+   "estado": {
+    "pc": "sin_emparejar",
+    "abierto": 0,
+    "escritorio": 100,
+    "puede_encender": true
+   },
+   "conectar": {
+    "accion": "emparejar",
+    "juego": 0,
+    "cerrar": 0
+   },
+   "tocar_101": {
+    "accion": "emparejar",
+    "juego": 101,
+    "cerrar": 0
+   },
+   "refrescar": "ninguno",
+   "pedir_juegos": "Este iPhone no está emparejado con el PC.",
+   "pin": "1234",
+   "emparejado": true,
+   "despues": {
+    "pc": "listo",
+    "abierto": 0,
+    "escritorio": 100,
+    "puede_encender": true
+   }
+  },
+  "listo": {
+   "estado": {
+    "pc": "listo",
+    "abierto": 0,
+    "escritorio": 100,
+    "puede_encender": true
+   },
+   "conectar": {
+    "accion": "lanzar",
+    "juego": 100,
+    "cerrar": 0
+   },
+   "tocar_101": {
+    "accion": "lanzar",
+    "juego": 101,
+    "cerrar": 0
+   },
+   "refrescar": "ninguno",
+   "pedir_juegos": "ninguno",
+   "nombres": [
+    "Escritorio",
+    "Aventura en la niebla",
+    "Bosque de cristal",
+    "Carrera lunar",
+    "Circuito nueve",
+    "Duelo de cometas (nube)",
+    "El faro del norte",
+    "Isla de las mareas",
+    "La torre naranja",
+    "Mina de cobre (nube)",
+    "Órbita cero",
+    "Ñandú veloz",
+    "Un nombre muy largo para ver cómo se corta en una casilla pequeña"
+   ],
+   "caratulas": 13,
+   "biblioteca": {
+    "juegos": 13,
+    "guardar": true,
+    "cargar": true,
+    "juegos_leidos": 13,
+    "primero": "Aventura en la niebla"
+   },
+   "pantalla": true,
+   "despues": {
+    "pc": "listo",
+    "abierto": 101,
+    "escritorio": 100,
+    "puede_encender": true
+   }
+  },
+  "jugando": {
+   "estado": {
+    "pc": "listo",
+    "abierto": 103,
+    "escritorio": 100,
+    "puede_encender": true
+   },
+   "conectar": {
+    "accion": "reanudar",
+    "juego": 103,
+    "cerrar": 0
+   },
+   "tocar_101": {
+    "accion": "preguntar",
+    "juego": 101,
+    "cerrar": 103
+   },
+   "refrescar": "ninguno",
+   "pedir_juegos": "ninguno",
+   "nombres": [
+    "Escritorio",
+    "Aventura en la niebla",
+    "Bosque de cristal",
+    "Carrera lunar",
+    "Circuito nueve",
+    "Duelo de cometas (nube)",
+    "El faro del norte",
+    "Isla de las mareas",
+    "La torre naranja",
+    "Mina de cobre (nube)",
+    "Órbita cero",
+    "Ñandú veloz",
+    "Un nombre muy largo para ver cómo se corta en una casilla pequeña"
+   ],
+   "caratulas": 13,
+   "biblioteca": {
+    "juegos": 13,
+    "guardar": true,
+    "cargar": true,
+    "juegos_leidos": 13,
+    "primero": "Aventura en la niebla"
+   },
+   "cerrar": "ninguno",
+   "despues": {
+    "pc": "listo",
+    "abierto": 0,
+    "escritorio": 100,
+    "puede_encender": true
+   }
+  },
+  "escritorio_abierto": {
+   "estado": {
+    "pc": "listo",
+    "abierto": 100,
+    "escritorio": 100,
+    "puede_encender": true
+   },
+   "conectar": {
+    "accion": "reanudar",
+    "juego": 100,
+    "cerrar": 0
+   },
+   "tocar_101": {
+    "accion": "cerrar_y_lanzar",
+    "juego": 101,
+    "cerrar": 100
+   },
+   "refrescar": "ninguno",
+   "pedir_juegos": "ninguno",
+   "nombres": [
+    "Escritorio",
+    "Aventura en la niebla",
+    "Bosque de cristal",
+    "Carrera lunar",
+    "Circuito nueve",
+    "Duelo de cometas (nube)",
+    "El faro del norte",
+    "Isla de las mareas",
+    "La torre naranja",
+    "Mina de cobre (nube)",
+    "Órbita cero",
+    "Ñandú veloz",
+    "Un nombre muy largo para ver cómo se corta en una casilla pequeña"
+   ],
+   "caratulas": 13,
+   "biblioteca": {
+    "juegos": 13,
+    "guardar": true,
+    "cargar": true,
+    "juegos_leidos": 13,
+    "primero": "Aventura en la niebla"
+   }
+  }
+ },
+ "ajustes": {
+  "portada": {
+   "titulo": "Ajustes",
+   "filas": [
+    "Red",
+    "Sistema",
+    "Accesibilidad",
+    "Cuenta",
+    "Pantalla y brillo",
+    "Mando",
+    "(sonido)",
+    "Juegos en la nube",
+    "Licencias",
+    "Apagar"
+   ]
+  },
+  "pantalla": {
+   "titulo": "Pantalla y brillo",
+   "filas": [
+    "Brillo de la pantalla",
+    "Resolución: 1080p",
+    "Fluidez: 30 imágenes por segundo",
+    "Datos: 12 Mbps"
+   ]
+  },
+  "calidad": {
+   "ancho": 1920,
+   "alto": 1080,
+   "fps": 30,
+   "kbps": 12000
+  },
+  "dialogo": "Usar 4K",
+  "tras_cancelar": {
+   "titulo": "Resolución",
+   "filas": [
+    "360p: no",
+    "720p: no",
+    "1080p: sí",
+    "4K: no",
+    "Sin tapar la cámara: no",
+    "Pantalla entera: no"
+   ]
+  },
+  "licencias": "Licencias",
+  "licencias_enteras": true,
+  "tras_volver": {
+   "pantallas": 2,
+   "escucha": true,
+   "gesto_atras": false
+  },
+  "al_salir": {
+   "pantallas": 1,
+   "escucha": true,
+   "gesto_atras": false
+  },
+  "pc": {
+   "emparejado": {
+    "titulo": "Cuenta",
+    "filas": [
+     "PC emparejado: Mi PC",
+     "Emparejar otro PC",
+     "Olvidar este PC"
+    ]
+   },
+   "olvidar": {
+    "mensaje": "Se borran sus juegos, y habrá que emparejarlo otra vez.",
+    "botones": [
+     "Cancelar",
+     "Olvidar este PC"
+    ]
+   },
+   "otro_pin": "1234",
+   "dejado": {
+    "titulo": "Cuenta",
+    "filas": [
+     "PC emparejado: Mi PC",
+     "Emparejar otro PC",
+     "Olvidar este PC"
+    ]
+   },
+   "otro": {
+    "titulo": "Cuenta",
+    "filas": [
+     "PC emparejado: PC del salón",
+     "Emparejar otro PC",
+     "Olvidar este PC"
+    ]
+   },
+   "olvidado": {
+    "titulo": "Cuenta",
+    "filas": [
+     "Emparejar un PC"
+    ]
+   },
+   "recordado": {
+    "juegos": 0,
+    "caratulas": 0,
+    "primero": ""
+   },
+   "red": {
+    "titulo": "Red",
+    "filas": [
+     "Estado de la conexión",
+     "Dirección del PC"
+    ]
+   },
+   "estado": {
+    "titulo": "Estado de la conexión",
+    "filas": [
+     "Conexión: Wi-Fi",
+     "PC: Ninguno"
+    ]
+   }
+  }
+ },
+ "menus": {
+  "raiz": "nuestra",
+  "escucha": true,
+  "pasos": [
+   "conectar 0",
+   "conectar 0",
+   "conectar 0",
+   "conectar 0",
+   "conectar 0", "conectar 0",
+   "inicio caratula 0",
+   "buscar tecla 11",
+   "buscar campo 0",
+   "buscar campo 0",
+   "inicio caratula 0",
+   "conectar 0",
+   "conectar 0",
+   "inicio caratula 0",
+   "inicio caratula 1",
+   "inicio caratula 2",
+   "inicio caratula 3",
+   "inicio caratula 4",
+   "inicio caratula 4",
+   "inicio tarjeta 1",
+   "inicio tarjeta 0",
+   "biblioteca caratula 0",
+   "biblioteca caratula 5",
+   "biblioteca caratula 6",
+   "biblioteca caratula 6",
+   "biblioteca caratula 1",
+   "biblioteca orden 0",
+   "inicio tarjeta 0",
+   "conectar 0",
+   "inicio caratula 0"
+  ],
+  "aceptados": [
+   "conectar 0"
+  ],
+  "lecturas": [
+   "aceptar",
+   "derecha",
+   "derecha",
+   "arriba"
+  ],
+  "volver": {
+   "con_otra": 2,
+   "despues": 1
+  },
+  "juego": {
+   "pantallas": 2,
+   "escucha": false,
+   "gesto_atras": false
+  },
+  "vuelta": {
+   "pantallas": 1,
+   "escucha": true,
+   "gesto_atras": false
+  },
+  "fuera": {
+   "menu": [
+    "Este PC",
+    "Herramientas e información",
+    "Brillo",
+    "Ajustes"
+   ],
+   "abierto": {
+    "pantallas": 1,
+    "escucha": true,
+    "gesto_atras": false
+   },
+   "herramientas": [
+    "Mostrar estado de la red: no"
+   ],
+   "otra": [
+    "Mostrar estado de la red: sí"
+   ],
+   "como_estaba": [
+    "Mostrar estado de la red: no"
+   ],
+   "cerrado": [],
+   "despues": {
+    "pantallas": 1,
+    "escucha": true,
+    "gesto_atras": false
+   }
+  }
+ },
+ "conectar": {
+  "apagado": {
+   "mensaje": "Conectar a Mi PC",
+   "botones": [
+    "Conectar"
+   ]
+  },
+  "conectando": {
+   "mensaje": "Conectando a «Mi PC»",
+   "botones": [
+    "Cancelar"
+   ]
+  },
+  "sin_conexion": {
+   "mensaje": "No se puede encontrar el PC emparejado. Si está apagado, enciéndelo a mano.",
+   "botones": [
+    "Emparejar un PC"
+   ]
+  },
+  "apagado_otra_vez": {
+   "mensaje": "Conectar a Mi PC",
+   "botones": [
+    "Conectar"
+   ]
+  },
+  "encendiendo": {
+   "mensaje": "Conectando a «Mi PC»",
+   "botones": [
+    "Cancelar"
+   ]
+  },
+  "lanzado": {
+   "pantallas": 2,
+   "escucha": false,
+   "gesto_atras": false
+  },
+  "estado": {
+   "pc": "listo",
+   "abierto": 100,
+   "escritorio": 100,
+   "puede_encender": true
+  },
+  "jugando": {
+   "mensaje": "Conectar a Mi PC",
+   "botones": [
+    "Conectar"
+   ]
+  },
+  "cortada": {
+   "mensaje": "Se ha perdido la conexión con tu PC.",
+   "botones": [
+    "Conectar"
+   ]
+  },
+  "cortada_y_vuelve": {
+   "mensaje": "Se ha perdido la conexión con tu PC.",
+   "botones": [
+    "Conectar"
+   ]
+  },
+  "cortada_leida": {
+   "mensaje": "Conectar a Mi PC",
+   "botones": [
+    "Conectar"
+   ]
+  },
+  "cerrando": {
+   "mensaje": "Cerrando el juego…",
+   "botones": [
+    "Dejar de esperar"
+   ]
+  },
+  "cerrado": {
+   "mensaje": "Conectar a Mi PC",
+   "botones": [
+    "Conectar"
+   ]
+  },
+  "olvidar": {
+   "mensaje": "Se borran sus juegos, y habrá que emparejarlo otra vez.",
+   "botones": [
+    "Olvidar este PC",
+    "Cancelar"
+   ]
+  },
+  "olvidado": {
+   "mensaje": "No hay ningún PC emparejado",
+   "botones": [
+    "Emparejar un PC"
+   ]
+  },
+  "sin_ningun_pc": {
+   "mensaje": "No hay ningún PC emparejado",
+   "botones": [
+    "Emparejar un PC"
+   ]
+  },
+  "estado_olvidado": {
+   "pc": "buscando",
+   "abierto": 0,
+   "escritorio": 0,
+   "puede_encender": false
+  },
+  "recordado": {
+   "juegos": 0,
+   "caratulas": 0,
+   "primero": ""
+  },
+  "sin_emparejar": {
+   "mensaje": "No hay ningún PC emparejado",
+   "botones": [
+    "Emparejar un PC"
+   ]
+  }
+ },
+ "pantalla_juegos": {
+  "ninguno": {
+   "sitio": "inicio tarjeta 0",
+   "mensaje": "Este iPhone no está emparejado con el PC.",
+   "toques": [
+    "Juegos en streaming en tu biblioteca",
+    "Juegos en la nube"
+   ]
+  },
+  "solo_escritorio": {
+   "sitio": "inicio tarjeta 0",
+   "mensaje": "Todavía no hay juegos. Conéctate al PC o añádelos a su lista.",
+   "toques": [
+    "Juegos en streaming en tu biblioteca",
+    "Juegos en la nube"
+   ]
+  },
+  "solo_escritorio_dentro": {
+   "sitio": "biblioteca atras 0",
+   "mensaje": "Todavía no hay juegos. Conéctate al PC o añádelos a su lista.",
+   "toques": [
+    "Volver"
+   ]
+  },
+  "solo_escritorio_conectar": {
+   "abierto": 100,
+   "pantallas": 2
+  },
+  "lista": {
+   "sitio": "inicio caratula 0",
+   "mensaje": "",
+   "toques": [
+    "Aventura en la niebla",
+    "Bosque de cristal",
+    "Carrera lunar",
+    "Circuito nueve",
+    "Duelo de cometas",
+    "Juegos en streaming en tu biblioteca",
+    "Juegos en la nube"
+   ]
+  },
+  "conectando": {
+   "sitio": "abriendo",
+   "mensaje": "Conectando a «Mi PC»",
+   "toques": []
+  },
+  "lanzado": {
+   "abierto": 101,
+   "pantallas": 2
+  },
+  "preguntar": {
+   "sitio": "ventana 1",
+   "mensaje": "El juego se cerrará. Perderás el progreso que no se haya guardado.",
+   "toques": [
+    "Cancelar",
+    "Cerrar juego"
+   ]
+  },
+  "preguntar_otra_vez": {
+   "sitio": "ventana 1",
+   "mensaje": "El juego se cerrará. Perderás el progreso que no se haya guardado.",
+   "toques": [
+    "Cancelar",
+    "Cerrar juego"
+   ]
+  },
+  "cancelado": {
+   "sitio": "inicio caratula 1",
+   "mensaje": "",
+   "toques": [
+    "Aventura en la niebla",
+    "Bosque de cristal",
+    "Carrera lunar",
+    "Circuito nueve",
+    "Duelo de cometas",
+    "Juegos en streaming en tu biblioteca",
+    "Juegos en la nube"
+   ]
+  },
+  "cerrado_y_lanzado": {
+   "abierto": 102,
+   "pantallas": 2
+  },
+  "biblioteca": {
+   "sitio": "biblioteca caratula 0",
+   "mensaje": "",
+   "toques": [
+    "Volver",
+    "Ordenar por: Jugados recientemente",
+    "Bosque de cristal",
+    "Aventura en la niebla",
+    "Carrera lunar",
+    "Circuito nueve",
+    "El faro del norte",
+    "Isla de las mareas",
+    "La torre naranja",
+    "Ñandú veloz",
+    "Órbita cero",
+    "Un nombre muy largo para ver cómo se corta en una casilla pequeña"
+   ]
+  },
+  "por_nombre": {
+   "sitio": "biblioteca orden 0",
+   "mensaje": "",
+   "toques": [
+    "Volver",
+    "Ordenar por: Nombre (A-Z)",
+    "Aventura en la niebla",
+    "Bosque de cristal",
+    "Carrera lunar",
+    "Circuito nueve",
+    "El faro del norte",
+    "Isla de las mareas",
+    "La torre naranja",
+    "Ñandú veloz",
+    "Órbita cero",
+    "Un nombre muy largo para ver cómo se corta en una casilla pequeña"
+   ]
+  },
+  "nube": {
+   "sitio": "nube caratula 0",
+   "mensaje": "",
+   "toques": [
+    "Volver",
+    "Ordenar por: Nombre (A-Z)",
+    "Duelo de cometas",
+    "Mina de cobre"
+   ]
+  },
+  "teclado": {
+   "sitio": "buscar tecla 11",
+   "mensaje": "",
+   "toques": [
+    "Buscar juegos en streaming",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "0",
+    "Borrar",
+    "q",
+    "w",
+    "e",
+    "r",
+    "t",
+    "y",
+    "u",
+    "i",
+    "o",
+    "p",
+    "a",
+    "s",
+    "d",
+    "f",
+    "g",
+    "h",
+    "j",
+    "k",
+    "l",
+    "Listo",
+    "Mayúsculas",
+    "z",
+    "x",
+    "c",
+    "v",
+    "b",
+    "n",
+    "m",
+    "@",
+    "Cursor al principio",
+    "Números",
+    "Símbolos",
+    ",",
+    "Espacio",
+    ".",
+    "Cursor a la izquierda",
+    "Cursor al final",
+    "Cursor a la derecha"
+   ]
+  },
+  "borrado": {
+   "sitio": "buscar tecla 11",
+   "mensaje": "",
+   "toques": [
+    "Buscar juegos en streaming",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "0",
+    "Borrar",
+    "q",
+    "w",
+    "e",
+    "r",
+    "t",
+    "y",
+    "u",
+    "i",
+    "o",
+    "p",
+    "a",
+    "s",
+    "d",
+    "f",
+    "g",
+    "h",
+    "j",
+    "k",
+    "l",
+    "Listo",
+    "Mayúsculas",
+    "z",
+    "x",
+    "c",
+    "v",
+    "b",
+    "n",
+    "m",
+    "@",
+    "Cursor al principio",
+    "Números",
+    "Símbolos",
+    ",",
+    "Espacio",
+    ".",
+    "Cursor a la izquierda",
+    "Cursor al final",
+    "Cursor a la derecha"
+   ]
+  },
+  "hallados": {
+   "sitio": "buscar caratula 0",
+   "mensaje": "",
+   "toques": [
+    "e",
+    "Bosque de cristal",
+    "Aventura en la niebla",
+    "Carrera lunar",
+    "Circuito nueve",
+    "Ver todo"
+   ]
+  },
+  "ver_todo": {
+   "sitio": "hallados caratula 0",
+   "mensaje": "",
+   "toques": [
+    "Volver",
+    "Ordenar por: Nombre (A-Z)",
+    "Aventura en la niebla",
+    "Bosque de cristal",
+    "Carrera lunar",
+    "Circuito nueve",
+    "Duelo de cometas",
+    "El faro del norte",
+    "Isla de las mareas",
+    "La torre naranja",
+    "Mina de cobre",
+    "Ñandú veloz"
+   ]
+  },
+  "apagado": {
+   "sitio": "inicio caratula 0",
+   "mensaje": "",
+   "toques": [
+    "Bosque de cristal",
+    "Aventura en la niebla",
+    "Carrera lunar",
+    "Circuito nueve",
+    "Duelo de cometas",
+    "Juegos en streaming en tu biblioteca",
+    "Juegos en la nube"
+   ]
+  },
+  "encendiendo": {
+   "sitio": "abriendo",
+   "mensaje": "Conectando a «Mi PC»",
+   "toques": []
+  },
+  "encendido_y_lanzado": {
+   "abierto": 152,
+   "pantallas": 2
+  }
+ },
+ "emparejar": {
+  "vistos": {
+   "mensaje": "Selecciona un PC para emparejar",
+   "botones": [
+    "Mi PC",
+    "PC del salón",
+    "Añadir por dirección",
+    "Volver",
+    "Buscar otra vez"
+   ],
+   "pin": ""
+  },
+  "pin": {
+   "mensaje": "1. En el PC, abre la página del programa que comparte los juegos. Su icono está junto al reloj.\n2. En esa página, entra en «PIN» y escribe este número.\nSi cancelas, cancela también la petición en el PC.\nCaduca a los 5 minutos.",
+   "botones": [
+    "Cancelar"
+   ],
+   "pin": "1234"
+  },
+  "cancelado": {
+   "mensaje": "Selecciona un PC para emparejar",
+   "botones": [
+    "Mi PC",
+    "PC del salón",
+    "Añadir por dirección",
+    "Volver",
+    "Buscar otra vez"
+   ],
+   "pin": "",
+   "estado": "sin_emparejar"
+  },
+  "pin_mal": {
+   "mensaje": "El PIN no es correcto.",
+   "botones": [
+    "Pedir otro PIN",
+    "Cancelar"
+   ],
+   "pin": ""
+  },
+  "otro_pin": {
+   "mensaje": "1. En el PC, abre la página del programa que comparte los juegos. Su icono está junto al reloj.\n2. En esa página, entra en «PIN» y escribe este número.\nSi cancelas, cancela también la petición en el PC.\nCaduca a los 5 minutos.",
+   "botones": [
+    "Cancelar"
+   ],
+   "pin": "1234"
+  },
+  "hecho": {
+   "pantallas": 1,
+   "estado": "listo",
+   "conectar": {
+    "mensaje": "Conectar a Mi PC",
+    "botones": [
+     "Conectar"
+    ]
+   }
+  },
+  "sin_pc": {
+   "mensaje": "No se ha encontrado ningún PC. Tiene que estar encendido y en la misma red que el iPhone.",
+   "botones": [
+    "Añadir por dirección",
+    "Volver",
+    "Buscar otra vez"
+   ],
+   "pin": ""
+  },
+  "buscando": {
+   "mensaje": "Buscando el PC…",
+   "botones": [
+    "Volver",
+    "Añadir por dirección"
+   ],
+   "pin": ""
+  },
+  "encontrado": {
+   "mensaje": "Selecciona un PC para emparejar",
+   "botones": [
+    "Mi PC",
+    "PC del salón",
+    "Añadir por dirección",
+    "Volver",
+    "Buscar otra vez"
+   ],
+   "pin": ""
+  },
+  "elegir": {
+   "mensaje": "Selecciona un PC para emparejar",
+   "botones": [
+    "Mi PC",
+    "PC del salón",
+    "Añadir por dirección",
+    "Volver",
+    "Buscar otra vez"
+   ],
+   "pin": ""
+  }
+ },
+ "direccion": {
+  "pantalla": {
+   "mensaje": "Escribe la dirección del PC",
+   "botones": [
+    "Listo",
+    "Volver"
+   ]
+  },
+  "escrita": "6.",
+  "anadida": {
+   "mensaje": "1. En el PC, abre la página del programa que comparte los juegos. Su icono está junto al reloj.\n2. En esa página, entra en «PIN» y escribe este número.\nSi cancelas, cancela también la petición en el PC.\nCaduca a los 5 minutos.",
+   "botones": [
+    "Cancelar"
+   ],
+   "pin": "1234"
+  }
+ },
+ "escena": {
+  "apagado": {
+   "anillos": 3,
+   "anillos_en_marcha": 0,
+   "consejos_en_marcha": 0,
+   "descolocadas": 0,
+   "pintada": true,
+   "toques": [
+    "Conectar",
+    "Juegos",
+    "Buscar",
+    "Conectar"
+   ]
+  },
+  "conectando": {
+   "anillos": 3,
+   "anillos_en_marcha": 3,
+   "consejos_en_marcha": 3,
+   "descolocadas": 0,
+   "pintada": true,
+   "toques": [
+    "Cancelar"
+   ]
+  },
+  "encendiendo": {
+   "anillos": 3,
+   "anillos_en_marcha": 3,
+   "consejos_en_marcha": 3,
+   "descolocadas": 0,
+   "pintada": true,
+   "toques": [
+    "Cancelar"
+   ]
+  },
+  "esperando": {
+   "anillos": 3,
+   "anillos_en_marcha": 3,
+   "consejos_en_marcha": 3,
+   "descolocadas": 0,
+   "pintada": true,
+   "toques": [
+    "Cancelar"
+   ]
+  }
+ },
+ "tutorial": {
+  "abrir": {
+   "textos": [
+    "Menú rápido",
+    "Ve al menú rápido para cambiar la configuración fácilmente.",
+    "Para abrir el menú rápido, pulsa el botón naranja del Backbone."
+   ],
+   "menu": false,
+   "navegacion": {
+    "pantallas": 2,
+    "escucha": true,
+    "gesto_atras": false
+   }
+  },
+  "reserva": {
+   "textos": [
+    "Menú rápido",
+    "Ve al menú rápido para cambiar la configuración fácilmente.",
+    "Para abrir el menú rápido, pulsa el botón naranja del Backbone.",
+    "Si no responde, desliza el dedo desde el borde izquierdo de la pantalla, o pulsa a la vez el botón de las tres rayas, el de los tres puntos (···), L1 y R1."
+   ],
+   "menu": false,
+   "navegacion": {
+    "pantallas": 2,
+    "escucha": true,
+    "gesto_atras": false
+   }
+  },
+  "cerrar": {
+   "textos": [
+    "Menú rápido",
+    "Para cerrarlo, pulsa el botón naranja o el B (o el círculo), o toca fuera del menú rápido."
+   ],
+   "menu": true,
+   "navegacion": {
+    "pantallas": 2,
+    "escucha": true,
+    "gesto_atras": false
+   }
+  },
+  "acabado": {
+   "navegacion": {
+    "pantallas": 1,
+    "escucha": true,
+    "gesto_atras": false
+   },
+   "sabe": true
+  }
+ },
+ "capas_juegos": {
+  "pintadas": 17,
+  "descolocadas": 0
+ }
+}

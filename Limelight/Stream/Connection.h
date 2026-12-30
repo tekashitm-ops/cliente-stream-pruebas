@@ -1,0 +1,32 @@
+//
+//  Connection.h
+//  Moonlight
+//
+//  Created by Diego Waxemberg on 1/19/14.
+//  Copyright (c) 2014 Moonlight Stream. All rights reserved.
+//
+
+#import "VideoDecoderRenderer.h"
+#import "StreamConfiguration.h"
+
+typedef struct {
+    CFTimeInterval startTime;
+    CFTimeInterval endTime;
+    int totalFrames;
+    int receivedFrames;
+    int networkDroppedFrames;
+    int totalHostProcessingLatency;
+    int framesWithHostProcessingLatency;
+    int maxHostProcessingLatency;
+    int minHostProcessingLatency;
+} video_stats_t;
+
+@interface Connection : NSObject
+
+-(id) initWithConfig:(StreamConfiguration*)config renderer:(VideoDecoderRenderer*)myRenderer connectionCallbacks:(id<ConnectionCallbacks>)callbacks;
+-(void) start;
+-(void) terminate;
+-(BOOL) getVideoStats:(video_stats_t*)stats;
+-(NSString*) getActiveCodecName;
+
+@end

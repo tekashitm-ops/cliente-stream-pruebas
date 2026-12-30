@@ -1,0 +1,3 @@
+# Cambia este archivo para lanzar una vuelta
+modo=vuelta
+vez=48

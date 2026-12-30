@@ -1,0 +1,195 @@
+name: Compilar IPA
+
+# Solo se ejecuta a mano o al cambiar .github/compilar.txt, para no gastar minutos.
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "compilar: solo el .ipa. vuelta: además, simulador y capturas (gasta más minutos)"
+        type: choice
+        options: [compilar, vuelta]
+        default: compilar
+  push:
+    branches: [main]
+    paths: [".github/compilar.txt"]
+
+concurrency:
+  group: compilar-ipa
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  ipa:
+    name: IPA sin firmar
+    runs-on: xcode-27 # el mismo entorno que usa Moonlight
+    timeout-minutes: 45
+    steps:
+      - name: Apuntar la hora de inicio
+        run: echo "INICIO=$(date +%s)" >> "$GITHUB_ENV"
+
+      - uses: actions/checkout@v7
+
+      # modo=vuelta (o el antiguo captura=si) en .github/compilar.txt; a mano manda lo elegido.
+      - name: Elegir modo
+        id: modo
+        env:
+          MANUAL: ${{ inputs.modo }}
+        run: |
+          MODO=compilar
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            MODO="${MANUAL:-compilar}"
+          elif grep -qxE "modo=vuelta|captura=si" .github/compilar.txt; then
+            MODO=vuelta
+          fi
+          echo "modo=$MODO" >> "$GITHUB_OUTPUT"
+          echo "MODO=$MODO" >> "$GITHUB_ENV"
+          echo "Modo: $MODO"
+
+      # Van antes de compilar: si fallan, se gasta lo menos posible.
+      - name: Pruebas de C con el compilador de Apple
+        run: |
+          if ! ls tests/nucleo/test_*.c > /dev/null 2>&1; then echo "Sin pruebas de C"; exit 0; fi
+          OPC="-std=c11 -Wall -Wextra -Werror -g -fsanitize=address,undefined -fno-sanitize-recover=all -I Cara/Nucleo"
+          TMP=$(mktemp -d)
+          for f in Cara/Nucleo/*.c; do
+            xcrun --sdk macosx clang $OPC -c "$f" -o "$TMP/$(basename "$f" .c).o"
+          done
+          ar rcs "$TMP/nucleo.a" "$TMP"/*.o
+          MALAS=0
+          for t in tests/nucleo/test_*.c; do
+            if xcrun --sdk macosx clang $OPC "$t" "$TMP/nucleo.a" -lm -o "$TMP/prueba" && "$TMP/prueba"; then
+              echo "ok  $t"
+            else
+              echo "MAL $t"; MALAS=1
+            fi
+          done
+          exit $MALAS
+
+      - name: Descargar bibliotecas
+        run: python3 setup-deps.py
+
+      - name: Compilar para iPhone
+        run: |
+          xcodebuild -project Moonlight.xcodeproj -scheme Moonlight -configuration Release \
+            -sdk iphoneos -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" \
+            build > xcodebuild.log 2>&1 || { grep -E "error:" xcodebuild.log; tail -60 xcodebuild.log; exit 1; }
+          tail -3 xcodebuild.log
+          grep -q "lp_version" xcodebuild.log && echo "Cara: compilada" || { echo "Cara NO entró"; exit 1; }
+
+      - name: Empaquetar .ipa
+        run: |
+          APP=build/Build/Products/Release-iphoneos/Moonlight.app
+          test -x "$APP/Moonlight"
+          ID=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$APP/Info.plist")
+          test "$ID" = com.example.portaltest
+          mkdir Payload && cp -R "$APP" Payload/
+          zip -qry PortalTest.ipa Payload
+          ls -l PortalTest.ipa
+
+      # Un error de red al subir se reintenta una vez; sin el .ipa la ejecución no sirve.
+      - name: Subir el .ipa
+        id: ipa
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: PortalTest-ipa
+          path: PortalTest.ipa
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+
+      - name: Subir el .ipa (reintento)
+        if: steps.ipa.outcome == 'failure'
+        uses: actions/upload-artifact@v7
+        with:
+          name: PortalTest-ipa
+          path: PortalTest.ipa
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+          overwrite: true
+
+      # Cada línea de tests/simulador/lote.txt: nombre y, si hacen falta, argumentos para la app.
+      - name: Vuelta de simulador
+        if: steps.modo.outputs.modo == 'vuelta'
+        timeout-minutes: 32
+        run: |
+          APPID=com.example.portaltest
+          DEV=$(xcrun simctl list devices available | grep -E "iPhone .*Pro Max" | tail -1 | grep -oE "[0-9A-F-]{36}")
+          test -n "$DEV"
+          xcodebuild -project Moonlight.xcodeproj -scheme Moonlight -configuration Release \
+            -sdk iphonesimulator -destination "id=$DEV" -derivedDataPath build \
+            ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGN_IDENTITY="-" DEVELOPMENT_TEAM="" \
+            build > sim.log 2>&1 || { grep -E "error:" sim.log; tail -30 sim.log; exit 1; }
+          xcrun simctl bootstatus "$DEV" -b
+          xcrun simctl install "$DEV" build/Build/Products/Release-iphonesimulator/Moonlight.app
+          DATOS=$(xcrun simctl get_app_container "$DEV" "$APPID" data)
+          LOTE=tests/simulador/lote.txt
+          if [ ! -f "$LOTE" ]; then LOTE=$(mktemp); echo inicio > "$LOTE"; fi
+          mkdir -p vuelta
+          set -f
+          while read -r nombre args <&3 || [ -n "$nombre" ]; do
+            case "$nombre" in ""|"#"*) continue ;; esac
+            rm -f "$DATOS/Documents/resultado.json"
+            xcrun simctl launch --terminate-running-process "$DEV" "$APPID" $args
+            case "$args" in *LPAutoprueba*) sleep 90 ;; *) sleep "${ESPERA:-15}" ;; esac
+            xcrun simctl io "$DEV" screenshot "vuelta/$nombre.png"
+            if [ -f "$DATOS/Documents/resultado.json" ]; then
+              cp "$DATOS/Documents/resultado.json" "vuelta/$nombre.json"
+            fi
+          done 3< "$LOTE"
+          # Todo junto en un solo resultado.json; null = la app no lo escribió en ese estado.
+          python3 - <<'FIN'
+          import json, pathlib
+          carpeta = pathlib.Path("vuelta")
+          todo = {}
+          for png in sorted(carpeta.glob("*.png")):
+              dato = png.with_suffix(".json")
+              try:
+                  todo[png.stem] = json.loads(dato.read_text(encoding="utf-8")) if dato.exists() else None
+              except ValueError:
+                  todo[png.stem] = None
+              if todo[png.stem] is None:
+                  print(f"::notice::Sin resultado.json válido en el estado {png.stem}")
+              dato.unlink(missing_ok=True)
+          assert todo, "El lote no tiene ningún estado"
+          (carpeta / "resultado.json").write_text(json.dumps(todo, ensure_ascii=False, indent=1), encoding="utf-8")
+          FIN
+
+      # Un error de red al subir las capturas no marca en rojo una compilación buena.
+      - name: Subir la vuelta
+        id: subida
+        if: always() && steps.modo.outputs.modo == 'vuelta'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: vuelta-simulador
+          path: vuelta/
+          retention-days: 14
+          if-no-files-found: warn
+
+      - name: Subir la vuelta (reintento)
+        id: resubida
+        if: always() && steps.subida.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: vuelta-simulador
+          path: vuelta/
+          retention-days: 14
+          if-no-files-found: warn
+          overwrite: true
+
+      - name: Aviso si la vuelta no se subió
+        if: always() && steps.resubida.outcome == 'failure'
+        run: echo "::warning::Las capturas no se han podido subir (red). La compilación no se ve afectada."
+
+      - name: Apuntar lo que ha durado
+        if: always()
+        run: |
+          S=$(( $(date +%s) - INICIO ))
+          echo "Modo ${MODO:-?}: $((S / 60)) min $((S % 60)) s (sin contar el arranque de la máquina)" \
+            | tee -a "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,125 @@
+/* La piel neutra de los ajustes: los mismos nombres que la otra, con valores y dibujos elegidos por nosotros.
+ * Puntos del lienzo de 1920x1080; colores 0xRRGGBB. */
+#ifndef LP_PIEL_AJUSTES_H
+#define LP_PIEL_AJUSTES_H
+
+#include "../Nucleo/lp_trazo.h"
+
+#define LP_PIEL_AJ_VOLVER_X 120.0
+#define LP_PIEL_AJ_VOLVER_Y 116.0
+#define LP_PIEL_AJ_VOLVER_LADO 60.0
+#define LP_PIEL_AJ_VOLVER_ALFA 0.1
+#define LP_PIEL_AJ_VOLVER_PEQUENA_Y 48.0
+#define LP_PIEL_AJ_FLECHA_X 118.0
+#define LP_PIEL_AJ_FLECHA_BAJA 0.0
+#define LP_PIEL_AJ_RAYA_X 168.0
+#define LP_PIEL_AJ_RAYA_ANCHO 3.0
+#define LP_PIEL_AJ_RAYA_ARRIBA (-24.0)
+#define LP_PIEL_AJ_RAYA_ALTO 48.0
+#define LP_PIEL_AJ_RAYA_ALFA 0.2
+#define LP_PIEL_AJ_TITULO_X 190.0
+#define LP_PIEL_AJ_TITULO_Y 116.0
+#define LP_PIEL_AJ_TITULO_MAYUSCULA 30.0
+#define LP_PIEL_AJ_TITULO_PEQUENA 0.8
+#define LP_PIEL_AJ_TITULO_PEQUENA_X 190.0
+#define LP_PIEL_AJ_TITULO_PEQUENA_Y 48.0
+#define LP_PIEL_AJ_ENCOGE 60.0
+#define LP_PIEL_AJ_BANDA 96.0
+#define LP_PIEL_AJ_BANDA_ALFA 0.04
+#define LP_PIEL_CASILLA_X 240.0
+#define LP_PIEL_CASILLA_Y 280.0
+#define LP_PIEL_CASILLA_ANCHO 700.0
+#define LP_PIEL_CASILLA_ALTO 120.0
+#define LP_PIEL_CASILLA_SALTO_X 740.0
+#define LP_PIEL_CASILLA_SALTO_Y 150.0
+#define LP_PIEL_CASILLA_RADIO 24.0
+#define LP_PIEL_CASILLA_GROSOR 3.0
+#define LP_PIEL_CASILLA_COLOR 0x2f423e
+#define LP_PIEL_CASILLA_ICONO 80.0
+#define LP_PIEL_CASILLA_TEXTO 136.0
+#define LP_PIEL_ENLACE_Y 990.0
+#define LP_PIEL_ENLACE_TEXTO 14.0
+#define LP_PIEL_ENLACE_HUECO 70.0
+#define LP_PIEL_FILA_X 360.0
+#define LP_PIEL_FILA_Y 270.0
+#define LP_PIEL_FILA_PASO 118.0
+#define LP_PIEL_FILA_MAYUSCULA 21.0
+#define LP_PIEL_FILA_COLOR 0xc2d2cd
+#define LP_PIEL_FILA_ANILLO_X 330.0
+#define LP_PIEL_FILA_ANILLO_ANCHO 1260.0
+#define LP_PIEL_FILA_ANILLO_ALTO 100.0
+#define LP_PIEL_FILA_ANILLO_GROSOR 4.0
+#define LP_PIEL_FILA_ANILLO_RADIO 20.0
+#define LP_PIEL_FILA_DERECHA 1560.0
+#define LP_PIEL_FILA_VALOR_MAYUSCULA 19.0
+#define LP_PIEL_FILA_VALOR_BASE 9.5
+#define LP_PIEL_FILA_INTERRUPTOR 1560.0
+#define LP_PIEL_FILA_MARCA_X 1532.0
+#define LP_PIEL_FILA_MARCA 50.0
+#define LP_PIEL_FILA_ABRE_X 1540.0
+#define LP_PIEL_FILA_BAJA 240.0
+#define LP_PIEL_BRILLO_NOMBRE_Y 250.0
+#define LP_PIEL_BRILLO_X 360.0
+#define LP_PIEL_BRILLO_ANCHO 1200.0
+#define LP_PIEL_BRILLO_ALTO 10.0
+#define LP_PIEL_BRILLO_BAJA 50.0
+#define LP_PIEL_BRILLO_TIRADOR 32.0
+#define LP_PIEL_BRILLO_LLENO 0x6fe0c0
+#define LP_PIEL_BRILLO_VACIO 0x3a4a46
+#define LP_PIEL_BRILLO_ANILLO_ARRIBA 46.0
+#define LP_PIEL_BRILLO_ANILLO_ALTO 140.0
+#define LP_PIEL_BRILLO_SIGUIENTE 160.0
+#define LP_PIEL_ROLLO_X 1740.0
+#define LP_PIEL_ROLLO_ANCHO 6.0
+#define LP_PIEL_ROLLO_ARRIBA 300.0
+#define LP_PIEL_ROLLO_ABAJO 200.0
+#define LP_PIEL_ROLLO_ALFA 0.3
+#define LP_PIEL_AJ_MENU_X 100.0
+#define LP_PIEL_AJ_MENU_ANILLO_X 72.0
+#define LP_PIEL_AJ_MENU_ANILLO_ANCHO 600.0
+#define LP_PIEL_AJ_LADO_X 800.0
+#define LP_PIEL_AJ_LADO_ANILLO_X 770.0
+#define LP_PIEL_AJ_LADO_ANILLO_ANCHO 1060.0
+#define LP_PIEL_AJ_LADO_ABRE_X 1780.0
+#define LP_PIEL_AJ_TABLA_X 360.0
+#define LP_PIEL_AJ_TABLA_Y 240.0
+#define LP_PIEL_AJ_TABLA_ANCHO 1200.0
+#define LP_PIEL_AJ_TABLA_PASO 100.0
+#define LP_PIEL_AJ_TABLA_AIRE 32.0
+#define LP_PIEL_AJ_TABLA_COLOR 0x6fe0c0
+#define LP_PIEL_AJ_TABLA_ALFA 0.12
+#define LP_PIEL_PARRAFO_Y 250.0
+#define LP_PIEL_PARRAFO_LINEA 40.0
+#define LP_PIEL_AJ_FONDO_COLUMNAS 2
+#define LP_PIEL_AJ_FONDO_FILAS 3
+#define LP_PIEL_AJ_FONDO_X { 0, 1920 }
+#define LP_PIEL_AJ_FONDO_Y { 0, 600, 1080 }
+#define LP_PIEL_AJ_FONDO { { 0x060b0a, 0x070c0b }, { 0x101a18, 0x0d1614 }, { 0x182825, 0x142220 } }
+#define LP_PIEL_AJ_SUELO 100.0
+#define LP_PIEL_AJ_DIBUJO_PANTALLA { 58, 42, {\
+    { "R 2 2 54 32 4", 4, 0xffffff, 1 }, { "R 18 38 22 4 2", 0, 0xffffff, 1 } } }
+#define LP_PIEL_AJ_DIBUJO_RED { 58, 46, {\
+    { "M 4 20 C 18 4 40 4 54 20 M 13 29 C 22 19 36 19 45 29", 4, 0xffffff, 1 }, { "O 29 38 4", 0, 0xffffff, 1 } } }
+#define LP_PIEL_AJ_DIBUJO_SISTEMA { 54, 54, {\
+    { "R 10 10 34 34 4", 4, 0xffffff, 1 }, { "R 21 21 12 12 2", 0, 0xffffff, 1 },\
+    { "M 20 1 L 20 9 M 34 1 L 34 9 M 20 45 L 20 53 M 34 45 L 34 53 M 1 20 L 9 20 M 1 34 L 9 34 M 45 20 L 53 20 M 45 34 L 53 34",\
+      4, 0xffffff, 1 } } }
+#define LP_PIEL_AJ_DIBUJO_ACCESIBILIDAD { 58, 40, {\
+    { "M 3 20 C 14 2 44 2 55 20 C 44 38 14 38 3 20 Z", 4, 0xffffff, 1 }, { "O 29 20 7", 0, 0xffffff, 1 } } }
+#define LP_PIEL_AJ_DIBUJO_CUENTA { 50, 54, {\
+    { "O 25 14 11", 4, 0xffffff, 1 }, { "M 4 51 C 4 26 46 26 46 51 Z", 4, 0xffffff, 1 } } }
+#define LP_PIEL_AJ_DIBUJO_MANDO { 62, 38, {\
+    { "R 2 2 58 34 17", 4, 0xffffff, 1 }, { "M 12 19 L 24 19 M 18 13 L 18 25", 4, 0xffffff, 1 }, { "O 44 19 5", 0, 0xffffff, 1 } } }
+#define LP_PIEL_AJ_DIBUJO_SONIDO { 54, 50, {\
+    { "M 4 17 L 14 17 L 27 5 L 27 45 L 14 33 L 4 33 Z", 0, 0xffffff, 1 },\
+    { "M 35 16 C 40 21 40 29 35 34 M 42 9 C 52 18 52 32 42 41", 4, 0xffffff, 1 } } }
+#define LP_PIEL_AJ_DIBUJO_NUBE { 60, 40, {\
+    { "M 14 37 C -2 37 -2 17 13 17 C 15 -1 41 -1 43 13 C 62 12 62 37 46 37 Z", 4, 0xffffff, 1 } } }
+#define LP_PIEL_AJ_DIBUJO_ABRE { 20, 26, { { "M 3 2 L 15 13 L 3 24", 4, 0xffffff, 1 } } }
+#define LP_PIEL_AJ_DIBUJO_LICENCIAS { 20, 24, {\
+    { "R 1.5 1.5 17 21 2", 3, 0xffffff, 1 }, { "M 6 8 L 14 8 M 6 12 L 14 12 M 6 16 L 14 16", 2, 0xffffff, 1 } } }
+#define LP_PIEL_AJ_DIBUJO_APAGAR { 24, 24, {\
+    { "M 17.9 5.8 C 21.1 8.4 22.4 12.7 21.1 16.5 C 19.7 20.4 16.1 23.0 12.0 23.0 "\
+      "C 7.9 23.0 4.3 20.4 2.9 16.5 C 1.6 12.7 2.9 8.4 6.1 5.8 M 12 1.2 L 12 11.4", 2.4, 0xffffff, 1 } } }
+
+#endif

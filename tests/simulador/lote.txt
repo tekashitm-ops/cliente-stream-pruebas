@@ -1,0 +1,60 @@
+# Estados de la vuelta de simulador, uno por línea: nombre [argumentos para la app]
+# El nombre es el de la captura (nombre.png). Solo letras, números y guiones.
+# El orden cuenta en «juegos»: la app recuerda los del estado anterior y «ninguno» va sin haber visto ninguno.
+# Con -LPFotogramas, la captura suelta es la del último de la lista, vaya en el orden que vaya: conviene que se vea algo.
+# Cada estado cuesta unos 20 s de macOS. Los de demostración se añaden cuando la app los tenga.
+inicio -LPTutorialHecho 1
+juegos-ninguno -LPDemo sinemparejar -LPPestana juegos
+juegos-uno -LPDemo listo -LPDemoJuegos 1 -LPPestana juegos
+juegos -LPDemo listo -LPPestana juegos
+juegos-apagado -LPDemo apagado -LPPestana juegos
+juegos-otro -LPDemo jugando -LPPestana juegos -LPBotones aceptar
+juegos-biblioteca -LPDemo listo -LPPestana juegos -LPBotones abajo,aceptar,abajo,abajo
+juegos-nube -LPDemo listo -LPPestana juegos -LPBotones abajo,derecha,aceptar
+buscar -LPDemo listo -LPPestana buscar -LPBotones aceptar
+buscar-hallados -LPDemo listo -LPPestana buscar -LPBotones aceptar,derecha,derecha,aceptar,abajo,derecha,derecha,derecha,derecha,derecha,derecha,derecha,aceptar
+viejas -LPViejas 1
+autoprueba -LPAutoprueba 1
+laboratorio -LPLaboratorio muestra -LPFotogramas 0,15,30,45
+ajustes -LPDemo listo -LPAjustes 1
+licencias -LPDemo listo -LPAjustes licencias
+ajustes-cuenta -LPDemo listo -LPAjustes cuenta
+ajustes-pantalla -LPDemo listo -LPAjustes pantalla
+ajustes-dialogo -LPDemo listo -LPAjustes dialogo
+ajustes-pagina-fotogramas -LPDemo listo -LPAjustes informacion -LPLaboratorio pantalla -LPFotogramas 0,2,4,6,8,10,12,14,18
+ajustes-lista-fotogramas -LPDemo listo -LPAjustes lista -LPLaboratorio pantalla -LPFotogramas 0,1,2,3,5,7,9,12,45
+ajustes-dialogo-fotogramas -LPDemo listo -LPAjustes dialogo -LPLaboratorio pantalla -LPFotogramas 0,3,5,7,9,11,13,15,20
+conectar-error -LPDemo apagado -LPDemoDormido 1 -LPPulsar 0
+conectar-sin-permiso -LPDemo apagado -LPDemoSinPermiso 1
+conectar-sin-emparejar -LPDemo sinemparejar
+conectar-listo -LPDemo listo
+tutorial-abrir -LPDemo listo -LPTutorial reserva
+conectar-jugando -LPDemo jugando
+conectando -LPDemo listo -LPDemoMudo 1 -LPPulsar 0
+conectar-fotogramas -LPDemo listo -LPLaboratorio pantalla -LPFotogramas 0,60,200
+conectando-fotogramas -LPDemo listo -LPDemoMudo 1 -LPPulsar 0 -LPLaboratorio pantalla -LPFotogramas 0,2,10,17,22,26,37,40,43,60
+conectando-anillos -LPDemo listo -LPDemoMudo 1 -LPPulsar 0 -LPLaboratorio pantalla -LPFotogramas 25,43,52,61,79,88,97,115,133,300,605,650,665,1210,75
+orbe-entra-fotogramas -LPDemo listo -LPPulsar 0 -LPDemoOrbe entra -LPLaboratorio pantalla -LPFotogramas 3,27,33,60,90,104,115,126,142,158,164,170,150
+orbe-sale-fotogramas -LPDemo listo -LPPulsar 0 -LPDemoOrbe sale -LPLaboratorio pantalla -LPFotogramas 2,8,14,24,40,54,64,72,100,110,118,140,30
+emparejar-fotogramas -LPDemo sinemparejar -LPDemoSinPC 1 -LPEmparejar 1 -LPLaboratorio pantalla -LPFotogramas 6,18,30,12,17,21,40,45,49,60,65,69,73,80,120,160
+tutorial-cerrar -LPDemo listo -LPTutorial cerrar
+menu -LPDemo listo -LPMenu menu
+menu-desconectar -LPDemo listo -LPMenu desconectar
+menu-cerrar -LPDemo listo -LPMenu cerrar
+menu-aviso -LPDemo listo -LPMenu aviso
+menu-ayuda -LPDemo listo -LPMenu ayuda
+menu-herramientas -LPDemo listo -LPMenu herramientas
+menu-red -LPDemo listo -LPMenu red
+menu-fuera -LPDemo listo -LPMenu fuera
+menu-fotogramas -LPDemo listo -LPMenu menu -LPLaboratorio pantalla -LPFotogramas 0,3,6,9,12,15,18,21,30
+menu-foco-fotogramas -LPDemo listo -LPMenu foco -LPLaboratorio pantalla -LPFotogramas 0,1,2,3,5,6,9,11,30
+menu-tope-fotogramas -LPDemo listo -LPMenu tope -LPLaboratorio pantalla -LPFotogramas 0,1,2,4,5,6,8,10,30,3
+menu-brillo-fotogramas -LPDemo listo -LPMenu brillo -LPLaboratorio pantalla -LPFotogramas 0,1,2,3,5,7,8,9,10
+menu-luz-fotogramas -LPDemo listo -LPMenu menu -LPLaboratorio pantalla -LPFotogramas 278,285,292,300,314,321,328,336,307
+menu-panel-fotogramas -LPDemo listo -LPMenu resolucion -LPLaboratorio pantalla -LPFotogramas 0,2,4,7,9,12,15,18,30
+menu-sale-fotogramas -LPDemo listo -LPMenu sale -LPLaboratorio pantalla -LPFotogramas 0,3,6,8,11,14,17,20,30
+arranque -LPDemo listo -LPArranque 1
+arranque-despierta-fotogramas -LPDemo listo -LPArranque despierta -LPLaboratorio pantalla -LPFotogramas 0,26,30,34,41,44,52,60,90
+arranque-orbe-fotogramas -LPDemo listo -LPArranque orbe -LPLaboratorio pantalla -LPFotogramas 8,18,27,34,42,51,60,72,130,146,156,229,236,241
+apagar-fotogramas -LPDemo listo -LPArranque apaga -LPLaboratorio pantalla -LPFotogramas 0,20,34,50,66,102,119,60
+apagar-panel -LPDemo listo -LPAjustes 1 -LPBotones abajo,abajo,abajo,abajo,derecha,aceptar
